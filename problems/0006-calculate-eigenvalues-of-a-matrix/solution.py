@@ -1,8 +1,9 @@
-def calculate_eigenvalues(matrix: list[list[float|int]]) -> list[float]:
-    eigenvalues = []
-    trace = matrix[0][0]+matrix[-1][-1]
-    determinant = matrix[0][0]*matrix[-1][-1]-matrix[0][1]*matrix[-1][0]
-    disc = trace**2-4.0*determinant
-    eigenvalues.append((trace+disc**0.5)/2.0)
-    eigenvalues.append((trace-disc**0.5)/2.0)
-    return eigenvalues
+import torch
+
+def calculate_eigenvalues(matrix: torch.Tensor) -> torch.Tensor:
+    """
+    Compute eigenvalues of a 2x2 matrix using PyTorch.
+    Input: 2x2 tensor; Output: 1-D tensor with the two eigenvalues in descending order (highest to lowest).
+    """
+    vals = torch.linalg.eigvals(matrix)
+    return vals.real.sort(descending=True).values
