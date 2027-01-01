@@ -1,25 +1,15 @@
-def transpose_matrix(a: list[list[int|float]]) -> list[list[int|float]]:
+import torch
+
+def transpose_matrix(a) -> torch.Tensor:
     """
-    Transpose a 2D matrix by swapping rows and columns.
+    Transpose a 2D matrix using PyTorch.
     
     Args:
-        a: A 2D matrix of shape (m, n)
+        a: A 2D matrix (can be list, numpy array, or torch.Tensor)
     
     Returns:
-        The transposed matrix of shape (n, m)
+        A transposed torch.Tensor
     """
-    
-     #[1, 2]
-     #[3, 4]
-     #[5, 6]
-     
-    d1 = len(a) #3
-    d2 = len(a[0]) #2
-    ans = []
-    for in1 in range(d2):
-        tmp = []
-        for in2 in range(d1):
-            tmp.append(a[in2][in1]) #13
-        ans.append(tmp)
-
-    return ans
+    a_t = torch.as_tensor(a)
+    a_t = torch.transpose(a,0,1)
+    return a_t
