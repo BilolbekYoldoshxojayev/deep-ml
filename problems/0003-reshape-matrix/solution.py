@@ -1,26 +1,15 @@
-import numpy as np
+import torch
 
-def reshape_matrix(a: list[list[int|float]], new_shape: tuple[int, int]) -> list[list[int|float]]:
-    #Write your code here and return a python list after reshaping by using numpy's tolist() method
+def reshape_matrix(a, new_shape) -> torch.Tensor:
+    """
+    Reshape a 2D matrix `a` to shape `new_shape` using PyTorch.
+    Inputs can be Python lists, NumPy arrays, or torch Tensors.
+    Returns a tensor of shape `new_shape`, or an empty tensor (`torch.tensor([])`)
+    if the number of elements does not match.
+    """
+    # Your implementation here
+    try:
+        return a.reshape(new_shape)
+    except:
+        return torch.empty(0)
 
-    num = len(a)*len(a[0])
-    c,b = new_shape
-    if c*b != num:
-        return []
-    
-    all = []
-    for x in a:
-        for y in x:
-            all.append(y)
-    
-    reshaped_matrix = []
-
-    ind = 0
-    for in1 in range(c):
-        tmp = []
-        for in2 in range(b):
-            tmp.append(all[ind])
-            ind+=1
-        reshaped_matrix.append(tmp)
-
-    return reshaped_matrix
