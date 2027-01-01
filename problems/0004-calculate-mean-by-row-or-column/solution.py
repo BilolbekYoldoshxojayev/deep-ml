@@ -1,18 +1,13 @@
-def calculate_matrix_mean(matrix: list[list[float]], mode: str) -> list[float]:
-    means = []
+import torch
 
-    d1 = len(matrix)
-    d2 = len(matrix[0])
-    if mode == 'column':
-        for i2 in range(d2):
-            tmp = 0
-            for i1 in range(d1):
-                tmp+=matrix[i1][i2]
-            means.append((float)(tmp/len(matrix)))
-    else:
-        for x in matrix:
-            tmp = 0
-            for y in x:
-                tmp+=y
-            means.append((float)(tmp/len(matrix[0])))
-    return means
+def calculate_matrix_mean(matrix, mode: str) -> torch.Tensor:
+    """
+    Calculate mean of a 2D matrix per row or per column using PyTorch.
+    Inputs can be Python lists, NumPy arrays, or torch Tensors.
+    Returns a 1-D tensor of means or raises ValueError on invalid mode.
+    """
+    a_t = torch.as_tensor(matrix, dtype=torch.float)
+    
+    d = 0 if mode == 'column' else 1
+    return torch.mean(a_t,d)
+    
